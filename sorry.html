@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry 🥺</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #fde8ef;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 2rem 0;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(-10deg); opacity: 0.35; }
+      50%  { transform: translateY(-50vh) rotate(10deg); opacity: 0.3; }
+      100% { transform: translateY(-110vh) rotate(-10deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border-radius: 2rem;
+      padding: 2.5rem 2.5rem 2rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(220, 80, 120, 0.15);
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .emoji {
+      font-size: 5rem;
+      display: block;
+      animation: wobble 2.5s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-8deg); }
+      50%       { transform: rotate(8deg); }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #d63864;
+      margin: 0.6rem 0 0.4rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #b06080;
+      line-height: 1.5;
+      margin-bottom: 1.4rem;
+    }
+
+    .message-box {
+      background: #fff5f8;
+      border-left: 4px solid #f4afc8;
+      border-radius: 0.8rem;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-size: 0.92rem;
+      color: #7a3a54;
+      line-height: 1.65;
+      margin-bottom: 1.6rem;
+    }
+
+    .message-box p + p {
+      margin-top: 0.8rem;
+    }
+
+    .question-section { display: block; }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #8c3a5a;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.7rem 2rem;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover  { transform: scale(1.08); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-yes {
+      background: #d63864;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(214, 56, 100, 0.35);
+    }
+
+    .btn-no {
+      background: #fde8ef;
+      color: #d63864;
+      border: 2px solid #f4afc8;
+      position: relative;
+    }
+
+    .response { display: none; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    .response.show { display: flex; }
+
+    .response-emoji { font-size: 3.5rem; }
+
+    .response-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #d63864;
+    }
+
+    .response-sub {
+      font-size: 0.9rem;
+      color: #b06080;
+    }
+
+    .btn-reset {
+      margin-top: 0.8rem;
+      background: none;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      color: #c07090;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="card">
+    <span class="emoji" id="mainEmoji">🥺</span>
+    <h1>I'm So Sorry</h1>
+    <p class="subtitle">I messed up and I know it.</p>
+
+    <div class="message-box">
+      <p>I'm really sorry about today. I genuinely didn't see your message properly and I never wanted you to be left waiting on the street — that was completely my fault and I feel terrible about it. You deserved a much better last evening here and I'm sorry I let you down.</p>
+      <p>I know I'm just someone you met along the way, but I genuinely cared about making your time here a good one — and today I fell short of that.</p>
+      <p>Despite everything, I'm really glad we got to meet and share some good moments together. You're a genuinely lovely person and I hope the rest of your travels and everything back home goes amazingly. Take care of yourself and safe travels tomorrow :))</p>
+    </div>
+
+    <div class="question-section" id="questionSection">
+      <p class="question">Are you still mad at me? 😬</p>
+      <div class="btn-row">
+        <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Yes 😠</button>
+        <button class="btn btn-no"  id="noBtn"  onclick="handleNo()">No 🥰</button>
+      </div>
+    </div>
+
+    <div class="response" id="yesResponse">
+      <span class="response-emoji">😔</span>
+      <p class="response-text">I totally understand…</p>
+      <p class="response-sub">I'll keep being sorry until you feel better. 💌</p>
+      <button class="btn-reset" onclick="reset()">← Go back</button>
+    </div>
+
+    <div class="response" id="noResponse">
+      <span class="response-emoji">🎉</span>
+      <p class="response-text">YAY! Thank you so much! 💖</p>
+      <p class="response-sub">I promise I'll do better. You're the best!</p>
+      <button class="btn-reset" onclick="reset()">← Go back</button>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('heartsBg');
+    const emojis = ['❤️','💕','💗','💓','🩷','💞','💝'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.classList.add('heart-float');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (6 + Math.random() * 8) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      container.appendChild(el);
+    }
+
+    let dodgeCount = 0;
+
+    function handleYes() {
+      document.getElementById('questionSection').style.display = 'none';
+      document.getElementById('yesResponse').classList.add('show');
+      document.getElementById('mainEmoji').textContent = '😔';
+    }
+
+    function handleNo() {
+      dodgeCount++;
+      if (dodgeCount <= 3) {
+        const btn = document.getElementById('noBtn');
+        const card = document.querySelector('.card');
+        const cardRect = card.getBoundingClientRect();
+        const maxX = cardRect.width  - 100;
+        const maxY = cardRect.height - 50;
+        btn.style.position = 'absolute';
+        btn.style.left = (20 + Math.random() * maxX) + 'px';
+        btn.style.top  = (20 + Math.random() * maxY) + 'px';
+        if (dodgeCount === 2) btn.textContent = 'Maybe… 👀';
+        if (dodgeCount === 3) btn.textContent = 'Fine… 😮‍💨';
+      } else {
+        document.getElementById('noBtn').style.position = '';
+        document.getElementById('questionSection').style.display = 'none';
+        document.getElementById('noResponse').classList.add('show');
+        document.getElementById('mainEmoji').textContent = '🥰';
+        dodgeCount = 0;
+      }
+    }
+
+    function reset() {
+      document.getElementById('questionSection').style.display = 'block';
+      document.getElementById('yesResponse').classList.remove('show');
+      document.getElementById('noResponse').classList.remove('show');
+      document.getElementById('mainEmoji').textContent = '🥺';
+      const btn = document.getElementById('noBtn');
+      btn.style.position = '';
+      btn.style.left = '';
+      btn.style.top  = '';
+      btn.textContent = 'No 🥰';
+      dodgeCount = 0;
+    }
+  </script>
+</body>
+</html>
